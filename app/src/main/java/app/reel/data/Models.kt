@@ -97,7 +97,7 @@ fun TmdbItem.toMediaItem(typeOverride: MediaType? = null): MediaItem {
         seasonCount = numberOfSeasons ?: 0,
         trailerKey = video?.key,
         related = recommendations?.results.orEmpty()
-            .filter { it.mediaType == "movie" || it.mediaType == "tv" }
-            .map { it.toMediaItem() }
+            .filter { typeOverride != null || it.mediaType == "movie" || it.mediaType == "tv" }
+            .map { it.toMediaItem(typeOverride) }
     )
 }
